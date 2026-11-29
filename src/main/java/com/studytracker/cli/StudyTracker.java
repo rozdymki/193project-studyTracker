@@ -1,12 +1,12 @@
 package com.studytracker.cli;
 
+import com.studytracker.service.StudyService;
+import picocli.CommandLine;
 import picocli.CommandLine.Command;
 import picocli.CommandLine.Model.CommandSpec;
 import picocli.CommandLine.Spec;
-import com.studytracker.service.StudyService;
-import picocli.CommandLine;
 
-/** root command running "study" with no subcommand just prints the help text */
+/** Root command. Running "study" with no subcommand just prints the help text. */
 @Command(
         name = "study",
         mixinStandardHelpOptions = true,
@@ -22,9 +22,10 @@ public class StudyTracker implements Runnable {
         spec.commandLine().usage(spec.commandLine().getOut());
     }
 
-    /** builds the full command tree Each new subcommand gets registered here */
+    /** Builds the full command tree. Each new subcommand gets registered here. */
     public static CommandLine commandLine(StudyService service) {
         return new CommandLine(new StudyTracker())
-                .addSubcommand(new LogCommand(service));
+                .addSubcommand(new LogCommand(service))
+                .addSubcommand(new ListCommand(service));
     }
 }
