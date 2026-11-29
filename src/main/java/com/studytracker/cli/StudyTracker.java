@@ -6,7 +6,7 @@ import picocli.CommandLine.Spec;
 import com.studytracker.service.StudyService;
 import picocli.CommandLine;
 
-/** Root command. Running "study" with no subcommand just prints the help text. */
+/** root command running "study" with no subcommand just prints the help text */
 @Command(
         name = "study",
         mixinStandardHelpOptions = true,
@@ -22,7 +22,7 @@ public class StudyTracker implements Runnable {
         spec.commandLine().usage(spec.commandLine().getOut());
     }
 
-    /** Builds the full command tree. Each new subcommand gets registered here. */
+    /** builds the full command tree Each new subcommand gets registered here */
     public static CommandLine commandLine(StudyService service) {
         return new CommandLine(new StudyTracker())
                 .addSubcommand(new LogCommand(service));
