@@ -26,6 +26,7 @@ public class StudyTracker implements Runnable {
     public static CommandLine commandLine(StudyService service) {
         return new CommandLine(new StudyTracker())
                 .addSubcommand(new LogCommand(service))
-                .addSubcommand(new ListCommand(service));
+                .addSubcommand(new ListCommand(service))
+                .addSubcommand(new StatsCommand(service));
     }
 }
