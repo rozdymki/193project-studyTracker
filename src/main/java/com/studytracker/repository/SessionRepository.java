@@ -13,10 +13,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * loads and saves study sessions as JSON in a single file
+ * Loads and saves study sessions as JSON in a single file.
  *
- * the default location is ~/.studytracker/sessions.json tests pass in a
- * temporary path instead so they never touch real user data
+ * The default location is ~/.studytracker/sessions.json. Tests pass in a
+ * temporary path instead, so they never touch a real user's data.
  */
 public class SessionRepository {
 
@@ -30,13 +30,13 @@ public class SessionRepository {
         this.file = file;
     }
 
-    /** repository using the standard file in the user home directory */
+    /** Repository using the standard file in the user's home directory. */
     public static SessionRepository atDefaultLocation() {
         var home = Path.of(System.getProperty("user.home"));
         return new SessionRepository(home.resolve(".studytracker").resolve("sessions.json"));
     }
 
-    /** return every saved session a missing or empty file means no sessions yet */
+    /** Returns every saved session. A missing or empty file means no sessions yet. */
     public List<StudySession> loadAll() {
         if (!Files.exists(file)) {
             return new ArrayList<>();
@@ -52,13 +52,13 @@ public class SessionRepository {
         }
     }
 
-    /** replaces the files contents with the given sessions */
+    /** Replaces the file's contents with the given sessions. */
     public void saveAll(List<StudySession> sessions) {
         try {
             Files.createDirectories(file.toAbsolutePath().getParent());
 
-            // write to a temp file first then swap it in so a crash midwrite
-            // cant leave half-written sessions file behind
+            // Write to a temp file first, then swap it in, so a crash mid-write
+            // can't leave a half-written sessions file behind.
             var temp = file.resolveSibling(file.getFileName() + ".tmp");
             mapper.writeValue(temp.toFile(), sessions);
             Files.move(temp, file, StandardCopyOption.REPLACE_EXISTING);
@@ -67,14 +67,14 @@ public class SessionRepository {
         }
     }
 
-    /** adds one session to the end of the saved list */
+    /** Adds one session to the end of the saved list. */
     public void add(StudySession session) {
         var sessions = loadAll();
         sessions.add(session);
         saveAll(sessions);
     }
 
-    /** the id the next new session should use one more than the current highest */
+    /** The id the next new session should use: one more than the current highest. */
     public int nextId() {
         return loadAll().stream().mapToInt(StudySession::id).max().orElse(0) + 1;
     }

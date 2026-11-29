@@ -3,10 +3,10 @@ package com.studytracker.model;
 import java.time.LocalDate;
 
 /**
- * one logged study session.
+ * One logged study session.
  *
- *  record is immutable and the compact constructor below enforces the
- * rules every session must follow so an invalid session cant exist
+ * A record is immutable, and the compact constructor below enforces the
+ * rules every session must follow, so an invalid session can never exist.
  */
 public record StudySession(int id, String course, int minutes, LocalDate date, String note) {
 
@@ -24,7 +24,7 @@ public record StudySession(int id, String course, int minutes, LocalDate date, S
         note = (note == null) ? "" : note.strip();
     }
 
-    /** length of the session in hours used by the weekly stats */
+    /** Length of the session in hours, used by the weekly stats. */
     public double hours() {
         return minutes / 60.0;
     }
